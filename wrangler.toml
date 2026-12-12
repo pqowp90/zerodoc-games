@@ -1,0 +1,6 @@
+name = "zerodoc-games"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "games.zerodoc.kr", custom_domain = true }]
+
+[assets]
+directory = "./site"
