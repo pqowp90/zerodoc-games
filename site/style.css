@@ -37,3 +37,37 @@ article { padding: 4px 16px 24px; }
 article h2 { margin: 28px 0 6px; font-size: 17px; }
 article p + p { margin-top: 8px; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 16px; }
+
+/* 마우스 */
+@media (hover: hover) {
+  .post:hover .get { background: #4150f7; }
+  .links a:hover { background: var(--line); }
+}
+
+/* PC: 프로필은 가로로 넓게, 게임은 두 칸 */
+@media (min-width: 800px) {
+  body { font-size: 16px; }
+  header, main, footer { max-width: 1080px; padding-left: 32px; padding-right: 32px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 40px; padding-bottom: 32px; }
+  .me { gap: 28px; }
+  .me img { width: 120px; height: 120px; }
+  header h1 { font-size: 30px; }
+  .links { margin-top: 0; }
+  .links a { flex: none; min-width: 132px; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; border-top: 0; }
+  main:has(article) { display: block; max-width: 760px; }
+  .post { padding: 20px 0 32px; }
+  main:not(:has(article))::before, footer::before { content: ""; display: block; grid-column: 1 / -1; border-top: 1px solid var(--line); }
+  footer { padding-top: 0; border-top: 0; }
+  footer::before { margin-bottom: 20px; }
+  body:has(article) footer { max-width: 760px; }
+  .post .who { padding: 0 0 14px; }
+  .post .who img { width: 44px; height: 44px; }
+  .post h2 { font-size: 17px; }
+  .post .who span { font-size: 14px; }
+  .post .shot { border-radius: 6px; }
+  .post .get { margin: 14px 0 12px; }
+  .post > p { padding: 0; }
+  body:has(article) header { max-width: 760px; display: block; }
+  article { padding-left: 0; padding-right: 0; }
+}
