@@ -27,6 +27,11 @@ main { border-top: 1px solid var(--line); }
 .post .shot { width: 100%; height: auto; aspect-ratio: 1260 / 1000; }
 .post .get { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 12px 16px; border-radius: 10px; background: var(--go); color: #fff; font-weight: 700; }
 .post > p { padding: 0 16px; }
+/* 맛보기가 있는 게임: 폰은 맛보기가 앞이고 크다 (받는 것은 PC 용이라), PC 는 받기가 앞이고 크다 */
+.gets { display: flex; gap: 8px; margin: 12px 16px; }
+.gets .get { flex: 1; margin: 0; text-decoration: none; }
+.gets .try { flex: 1.7; }
+.gets .get:not(.try) { background: var(--soft); color: var(--text); }
 
 footer { padding: 20px 16px 48px; border-top: 1px solid var(--line); color: var(--sub); font-size: 14px; }
 footer a { color: inherit; }
@@ -40,7 +45,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 16px; }
 
 /* 마우스 */
 @media (hover: hover) {
-  .post:hover .get { background: #4150f7; }
+  a.post:hover .get { background: #4150f7; }
+  .gets .get:hover { filter: brightness(.94); }
   .links a:hover { background: var(--line); }
 }
 
@@ -67,6 +73,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 16px; }
   .post .who span { font-size: 14px; }
   .post .shot { border-radius: 6px; }
   .post .get { margin: 14px 0 12px; }
+  .gets { flex-direction: row-reverse; margin: 14px 0 12px; }
+  .gets .get, .gets .get:not(.try) { flex: 1.7; margin: 0; background: var(--go); color: #fff; }
+  .gets .try { flex: 1; background: var(--soft); color: var(--text); }
   .post > p { padding: 0; }
   body:has(article) header { max-width: 760px; display: block; }
   article { padding-left: 0; padding-right: 0; }
